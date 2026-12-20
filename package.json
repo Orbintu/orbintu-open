@@ -1,0 +1,23 @@
+{
+  "name": "orbintu-open",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run build --workspace=@orbintu/model-relay",
+    "lint": "npm run typecheck",
+    "typecheck": "npm run typecheck --workspace=@orbintu/model-relay",
+    "test": "npm run test --workspace=@orbintu/model-relay",
+    "example": "npm run example --workspace=@orbintu/model-relay",
+    "audit": "npm audit --audit-level=high"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.23.13",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

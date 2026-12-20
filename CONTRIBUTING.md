@@ -1,11 +1,25 @@
-# Contributing
+# Contributing to ORBINTU Open
 
-Contributions are welcome. Please keep changes focused and include tests for
-behavioral changes.
+## Development setup
 
-Before submitting a pull request:
+```bash
+npm install
+npm test
+npm run typecheck
+npm run build
+```
 
-1. Use the existing repository format and naming conventions.
-2. Add or update focused tests.
-3. Run the relevant package tests and type checks.
-4. Do not include credentials, private data, or environment files.
+## Pull requests
+
+- Keep changes small and focused.
+- Add tests for behavioral changes.
+- Do not add private infrastructure endpoints or credentials.
+- Do not include personal or customer data.
+- Run build, typecheck, tests, and dependency audit locally.
+- Update documentation when public behavior changes.
+
+## Public-source boundary
+
+Only publish code that is authorized for the Apache-2.0 distribution. Keep
+production credentials, tenant identifiers, private deployment configuration,
+and proprietary runtime orchestration in the private repository.
