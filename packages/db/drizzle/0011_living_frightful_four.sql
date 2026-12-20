@@ -1,1 +1,0 @@
-ALTER TABLE "wait_conditions" ADD COLUMN "recurrence_rule" jsonb;

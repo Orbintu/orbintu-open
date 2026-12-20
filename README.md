@@ -1,22 +1,101 @@
-# orbintu-open
+# ORBINTU Open
 
-Open-source edition of ORBINTU, a privacy-first personal work intelligence platform.
+**ORBINTU Open** is the official open-source distribution of selected technologies
+from **ORBINTU**, a persistent personal work intelligence platform.
 
-This repository contains a 25% source-code subset selected deterministically from
-the private ORBINTU repository. Files were selected by sorting tracked source files
-and keeping every fourth file, preserving their original relative paths.
+- Product: ORBINTU
+- Distribution: ORBINTU Open
+- Website: [orbintu.com](https://orbintu.com)
+- License: Apache-2.0
 
-## Repository layout
+## Overview
 
-- `apps/` — application source in the private repository
-- `packages/` — reusable packages and source modules
-- `docs/` — architecture and contribution documentation
-- `examples/` — usage examples
-- `tests/` — test-only entry points and fixtures
+This repository currently provides a standalone implementation of ORBINTU's
+in-memory model-relay job state store. It demonstrates the real job lifecycle,
+idempotent submissions, lease-based worker claims, worker heartbeat provenance,
+and identity-checked completions.
 
-The subset is not guaranteed to build independently: the private repository may
-contain supporting files outside this release set.
+ORBINTU Open is deliberately scoped. It does not contain the complete proprietary
+ORBINTU platform, private tenant infrastructure, customer data, production
+deployment configuration, or private orchestration services.
+
+## Available now
+
+- Idempotent model-job submission
+- Queued, claimed, running, completed, failed, and expired job states
+- Exclusive worker leases with reclaim after expiry
+- Worker heartbeat and model verification evidence
+- Request and trace identity checks on completion
+- Typed state-transition and lease errors
+- Standalone TypeScript package and executable example
+- Automated unit tests
+
+## Requirements
+
+- Node.js 20 or newer
+- npm 10 or newer
+
+## Installation
+
+```bash
+npm install
+npm run build
+```
+
+## Quick start
+
+```bash
+npm run example
+```
+
+The example creates a job, records a verified worker, claims the job, and
+completes it with provenance.
+
+## Tests
+
+```bash
+npm test
+npm run typecheck
+npm run build
+npm run audit
+```
+
+## Architecture
+
+The public edition is intentionally small:
+
+```text
+examples/
+  model-relay-state-store.ts
+packages/
+  model-relay/
+    src/
+      store.ts
+      types.ts
+      errors.ts
+      index.ts
+    tests/
+```
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the package boundary and
+[ROADMAP.md](ROADMAP.md) for planned expansion.
+
+## Proprietary functionality excluded
+
+The complete ORBINTU platform may include private services and infrastructure,
+including tenant management, production databases, API gateways, worker
+orchestration, provider credentials, evaluation backends, and user-facing
+applications. These are not implemented or reconstructed in this repository.
 
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Security
+
+See [SECURITY.md](SECURITY.md). Do not report vulnerabilities through public
+issues.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
